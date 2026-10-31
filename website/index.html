@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Irrigation | Farm Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-logo">🌱</span>
+      <div class="brand-titles">
+        <h1>Smart Irrigation</h1>
+        <p>Farm Monitoring System</p>
+      </div>
+    </div>
+    <div id="deviceBadge" class="status-badge offline">
+      <span class="dot"></span>
+      <span id="deviceStatusText">Offline</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="dashboard-container">
+
+    <!-- Sensor Readings Cards -->
+    <section class="cards-grid">
+      <!-- Soil Moisture -->
+      <div class="sensor-card">
+        <div class="card-header">
+          <span class="card-icon soil">🌱</span>
+          <span class="card-name">Soil Moisture</span>
+        </div>
+        <div class="card-value-row">
+          <span class="value" id="moistureVal">--</span>
+          <span class="unit">%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="moistureBar" style="width: 0%;"></div>
+        </div>
+        <span class="card-sub" id="moistureStatus">Connecting to sensor...</span>
+      </div>
+
+      <!-- Water Motor -->
+      <div class="sensor-card">
+        <div class="card-header">
+          <span class="card-icon pump">💧</span>
+          <span class="card-name">Water Motor</span>
+        </div>
+        <div class="card-value-row">
+          <span class="value motor-state" id="motorStateVal">OFF</span>
+        </div>
+        <div class="pump-indicator-row">
+          <span class="pipe-bar" id="pipeBar"></span>
+          <span class="pump-symbol" id="pumpSymbol">⚙️</span>
+        </div>
+        <span class="card-sub" id="motorModeSub">Automatic Mode</span>
+      </div>
+
+      <!-- Temperature -->
+      <div class="sensor-card inactive" id="tempCard">
+        <div class="card-header">
+          <span class="card-icon temp">🌡️</span>
+          <span class="card-name">Temperature</span>
+        </div>
+        <div class="card-value-row">
+          <span class="value muted" id="tempVal">--</span>
+          <span class="unit">°C</span>
+        </div>
+        <span class="card-sub not-connected" id="tempStatus">Sensor not connected</span>
+      </div>
+
+      <!-- Humidity -->
+      <div class="sensor-card inactive" id="humidityCard">
+        <div class="card-header">
+          <span class="card-icon humidity">☁️</span>
+          <span class="card-name">Air Humidity</span>
+        </div>
+        <div class="card-value-row">
+          <span class="value muted" id="humidityVal">--</span>
+          <span class="unit">%</span>
+        </div>
+        <span class="card-sub not-connected" id="humidityStatus">Sensor not connected</span>
+      </div>
+    </section>
+
+    <!-- Motor Control Card -->
+    <section class="control-card">
+      <div class="control-top">
+        <div class="control-title-box">
+          <h2>Motor Control</h2>
+          <span id="controlModeDescription">Operating automatically based on soil moisture</span>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="mode-switch">
+          <button type="button" class="mode-btn" id="btnManual" onclick="app.setMode(true)">Manual</button>
+          <button type="button" class="mode-btn active" id="btnAuto" onclick="app.setMode(false)">Automatic</button>
+        </div>
+      </div>
+
+      <div class="control-action-row">
+        <div class="motor-info">
+          <span class="motor-label">Motor Status:</span>
+          <strong id="motorStateText" class="off">OFF</strong>
+          <span id="offlineAlert" class="offline-alert hidden">⚠️ Device offline — Control unavailable</span>
+        </div>
+
+        <button id="motorToggleBtn" class="btn-motor" onclick="app.toggleMotor()" disabled>
+          <span class="spinner hidden" id="spinner"></span>
+          <span id="motorBtnText">Turn ON</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Historical Chart -->
+    <section class="chart-section">
+      <div class="chart-head">
+        <h3>Live Soil Moisture Trend</h3>
+        <span class="chart-time" id="chartTimeLabel">Last updated: Just now</span>
+      </div>
+      <div class="chart-box">
+        <canvas id="moistureChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>Turn ON Water Pump?</h3>
+      <p>Confirm that water supply is ready and field channels are open.</p>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="app.closeModal()">Cancel</button>
+        <button class="btn-confirm" id="confirmActionBtn">Yes, Start</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
+

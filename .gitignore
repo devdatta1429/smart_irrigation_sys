@@ -1,0 +1,27 @@
+# Private credentials & sensitive keys
+firmware/secrets.h
+.env
+*.local
+
+# Firebase build & debug logs
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Arduino / ESP8266 build artifacts
+*.o
+*.elf
+*.bin
+*.hex
+build/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node / Package managers (if used)
+node_modules/
+npm-debug.log*
+
