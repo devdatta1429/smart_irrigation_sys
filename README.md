@@ -48,6 +48,7 @@ The Smart Irrigation System continuously monitors soil moisture, air temperature
 ```
 Smart-Irrigation-System/
 ├── docs/
+│   ├── PROJECT_REPORT.md     # Full comprehensive technical project report
 │   ├── PROJECT_URLS.md       # Project links, Firebase paths and endpoints
 │   ├── CONNECTIONS.md        # Hardware wiring and pinout instructions
 │   ├── COMPONENTS.md         # Component bill of materials and specifications
